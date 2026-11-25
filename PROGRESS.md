@@ -19,7 +19,11 @@
 - Brand: green `#12524D` and orange `#E86F29` measured from the logo. White on orange fails AA, so buttons use `brand-orange-dark` `#BC5A21` (see `docs/BRAND.md`).
 - `docs/CONTENT.md` and `docs/PHASES.md` were moved from the root into `docs/`. `anl-build-kit.zip` is a copy of the kit and is git-ignored.
 
+- Phase 1 (in progress): tokens, layout, header/drawer, footer, newsletter and floating Donate are done. Unknown config facts are hidden through `fact()`. Eyebrows use the orange token mixed 73% with black (AA on cream and sand). Links use `url()` paths until routes exist.
+
 ## Content to confirm
+
+- `config/anl.php` TODOs: address, phone, email, office hours, `ANL_NOTIFY_EMAIL`, MTN/Airtel numbers and names, bank details, `video_url`, `whatsapp_join_url`, and the other social links.
 
 - Who is in `about/man-holding-anl-sign.jpg` (filename "abdul"), `people/ceo-portrait-blue-blazer.jpg` (name tag reads "Luttama…") and `programs/disability-therapy-room-toys.jpg` (filename "noor")? Is any of them the founder?
 - Name of the person in `people/man-headshot.jpg`.

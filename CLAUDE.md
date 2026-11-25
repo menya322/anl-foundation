@@ -71,7 +71,7 @@ Measured from `public/images/logo/anl-logo.png` in Phase 0; see `docs/BRAND.md` 
 
 ### Signature elements, in home-page order
 1. **Hero:**
-   - A cream background with a dotted world-map texture made from a CSS dot pattern with a fade mask.
+   - A cream background with a dotted world-map texture made from an SVG pattern of solid dots (no fade mask).
    - A 3-line serif headline where one word is orange, a short subline, a green "Donate Now" button with a heart icon, and a white "Explore Our Work" button with a play icon.
    - An avatar stack with the line "Join 20,000+ members across Uganda".
    - On the right, a photo inside an SVG `clipPath` shape. Use the Uganda outline if `public/images/uganda-outline.svg` exists; otherwise use an organic blob.
@@ -88,6 +88,19 @@ Measured from `public/images/logo/anl-logo.png` in Phase 0; see `docs/BRAND.md` 
    - A newsletter strip (envelope icon, "Stay Updated", email field and green Subscribe button).
    - A dark-green footer with 5 columns and a bottom bar.
    - A floating orange "Donate" pill in the bottom-right corner on all sizes.
+
+### Hard design rules (no AI slop)
+- No gradients of any kind: no gradient backgrounds, text, buttons, borders, overlays or masks. Flat brand colours only. Text on photos sits on a solid panel or a flat ink/60 overlay.
+- No glassmorphism (backdrop-blur), glows, neon, coloured shadows or shadow-xl/2xl. Use one neutral card shadow token only.
+- No purple, indigo or default Tailwind blue. Use only the colour tokens in this file.
+- Decoration is limited to the hero photo mask, the 4 hero dots and the dot texture (an SVG pattern of solid dots). No floating blobs, waves, sparkles or abstract shapes elsewhere.
+- No emoji in the UI. One icon set (Heroicons outline), same size within a row.
+- Radius scale: cards rounded-2xl, buttons and inputs rounded-lg, pill shape only for the Donate buttons.
+- Motion: only the fade-up reveal and the stats count-up. No bounce, parallax, tilt, or scale-on-hover. Card hover = border colour change or a 2px lift at most.
+- Text: two fonts only; uppercase only for eyebrows; body text left-aligned (centred only for section headings, as in the design).
+- Copy comes only from docs/CONTENT.md. No filler lines, no extra sections, and none of these words: seamless, unlock, elevate, cutting-edge, revolutionise, harness, delve, tapestry, testament, "in today's world".
+- Photos come only from docs/IMAGE_MAP.md. No stock or placeholder image services, and no AI-generated people.
+- No fake trust signals: no invented testimonials, ratings, partner logos or numbers.
 
 ## 4. Sitemap
 | Route | Name | Page |
