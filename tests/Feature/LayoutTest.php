@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LayoutTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_layout_renders_landmarks_nav_and_donate(): void
     {
         $this->get('/')
@@ -16,7 +19,6 @@ class LayoutTest extends TestCase
             ->assertSee('Events &amp; Stories', false)
             ->assertSee('Stay Updated')
             ->assertSee('name="website"', false)
-            ->assertSee('Employment Support')
             ->assertSee(url('/donate'));
     }
 
@@ -29,7 +31,8 @@ class LayoutTest extends TestCase
     {
         $this->assertSame('UGX 1,500,000', ugx(1500000));
         $this->assertSame('UGX 0', ugx(null));
-        $this->assertNull(fact('phone'));
+        $this->assertSame('+256 703 821440', fact('phone'));
+        $this->assertNull(fact('address'));
         $this->assertSame('Wakiso, Uganda', fact('location'));
     }
 }

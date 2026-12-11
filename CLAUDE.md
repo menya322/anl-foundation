@@ -114,10 +114,11 @@ Measured from `public/images/logo/anl-logo.png` in Phase 0; see `docs/BRAND.md` 
 | `/get-involved` | `get-involved` | Join a group, volunteer, mentor, partner, give back |
 | `/donate` | `donate` | Mobile money, bank details, pledge form |
 | `/contact` | `contact` | Contact form, details, map |
+| `/gallery`, `/gallery/{album:slug}` | `gallery.index` / `gallery.show` | Photo albums |
 | `/privacy`, `/terms` | `privacy`, `terms` | Short legal pages |
 | `/admin` | Filament | Content and submissions (Phase 8) |
 
-**Main nav:** Home · About · Programs · Campaigns · Events & Stories (a dropdown with Events and Stories) · Get Involved · Contact · **[♥ Donate]** pill.
+**Main nav:** Home · About · Programs · Campaigns · Events & Stories (a dropdown with Events, Stories and Gallery) · Get Involved · Contact · **[♥ Donate]** pill.
 
 ## 5. Data model
 - **Program:** `title`, `slug`, `icon` (Heroicon name), `excerpt`, `body`, `image`, `sort_order`, `is_active`
@@ -128,6 +129,8 @@ Measured from `public/images/logo/anl-logo.png` in Phase 0; see `docs/BRAND.md` 
 - **ContactMessage:** `name`, `email`, `phone`?, `subject`, `message`, `read_at`?
 - **DonationPledge:** `name`, `email`, `phone`, `amount`, `method` (`mtn` | `airtel` | `bank` | `other`), `campaign_id`?, `message`?, `status`
 - **NewsletterSubscriber:** `email` (unique), `created_at`
+- **GalleryAlbum:** `title`, `slug`, `description`?, `cover_image`, `event_id`?, `taken_on`?, `sort_order`, `is_published`
+- **GalleryPhoto:** `gallery_album_id`, `image`, `caption`?, `alt`, `sort_order`
 
 **Images:** the column stores a path. The `image_url` accessor returns `asset('images/…')` for seeded files and `Storage::url()` for uploads.
 

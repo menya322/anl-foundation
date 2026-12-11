@@ -8,10 +8,13 @@ return [
     'tagline' => 'Empowering youth. Creating jobs. Transforming communities.',
     'founded' => 'June 2019',
     'founder' => 'Abdul Noor Luttamaguzi',
+    'founder_photo' => 'images/people/ceo-portrait-blue-blazer.jpg',   // confirmed by ANL
+    'founder_quote' => '[TODO: a short quote from Abdul]',
     'location' => 'Wakiso, Uganda',
     'address' => '[TODO: street / plot, Wakiso]',
-    'phone' => '[TODO: +256 …]',
-    'email' => '[TODO: info@…]',
+    'phone' => '+256 703 821440',         // primary number: shown in the header
+    'phones' => ['+256 703 821440'],      // all public numbers, listed in Contact and the footer
+    'email' => 'info@anlfoundation.org',
     'hours' => '[TODO: Mon – Fri, 9:00 – 17:00]',
     'notify_email' => env('ANL_NOTIFY_EMAIL', 'admin@example.com'),
     'video_url' => null,                  // YouTube link for "Watch Our Story"

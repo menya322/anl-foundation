@@ -1,5 +1,5 @@
-{{-- Newsletter strip. Markup only: the POST /newsletter handler arrives in Phase 7. --}}
-<section aria-labelledby="newsletter-title" class="bg-cream pb-16 pt-4 lg:pb-20">
+{{-- Newsletter strip. POST /newsletter stores the subscriber and returns here with #newsletter. --}}
+<section id="newsletter" aria-labelledby="newsletter-title" class="bg-cream pb-16 pt-4 lg:pb-20">
     <div class="container-site">
         <div class="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-card md:flex-row md:items-center md:justify-between md:p-8 lg:px-10">
             <div class="flex items-start gap-4">
@@ -12,17 +12,21 @@
                 </div>
             </div>
 
-            <form method="POST" action="{{ url('/newsletter') }}" class="flex w-full flex-col gap-3 sm:flex-row md:max-w-md">
-                @csrf
-                <div class="hidden" aria-hidden="true">
-                    <label for="newsletter-website">Leave this field empty</label>
-                    <input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off">
+            @if (session('newsletter_ok'))
+                <div role="status" class="flex items-center gap-3 rounded-lg bg-sand px-5 py-4 md:max-w-md">
+                    <x-heroicon-o-check-circle class="size-6 shrink-0 text-brand-green" aria-hidden="true" />
+                    <p class="font-semibold text-ink">You're subscribed. Thanks for staying connected!</p>
                 </div>
-                <label for="newsletter-email" class="sr-only">Email address</label>
-                <input type="email" id="newsletter-email" name="email" required autocomplete="email" placeholder="Your email address"
-                       class="min-w-0 flex-1 rounded-lg border border-line bg-cream px-4 py-3 text-ink placeholder:text-muted focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/30">
-                <x-button type="submit" variant="primary">Subscribe</x-button>
-            </form>
+            @else
+                <form method="POST" action="{{ route('newsletter.store') }}" class="relative flex w-full flex-col gap-3 sm:flex-row md:max-w-md">
+                    @csrf
+                    <x-honeypot />
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input type="email" id="newsletter-email" name="email" required autocomplete="email" placeholder="Your email address"
+                           class="min-w-0 flex-1 rounded-lg border border-line bg-cream px-4 py-3 text-ink placeholder:text-muted focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/30">
+                    <x-button type="submit" variant="primary">Subscribe</x-button>
+                </form>
+            @endif
         </div>
     </div>
 </section>

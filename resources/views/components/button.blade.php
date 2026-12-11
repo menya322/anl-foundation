@@ -2,7 +2,8 @@
     'href' => null,
     'variant' => 'primary',   // primary | donate | white
     'size' => 'md',           // sm | md | lg
-    'icon' => null,           // Heroicons outline only, e.g. 'o-heart'
+    'icon' => null,           // Heroicons outline only, e.g. 'o-heart' (before the label)
+    'iconRight' => null,      // e.g. 'o-play-circle' (after the label)
     'pill' => false,
     'type' => 'button',
 ])
@@ -21,16 +22,11 @@
     $classes = 'inline-flex items-center justify-center font-semibold leading-none transition-colors duration-200 '
         .($pill ? 'rounded-full ' : 'rounded-lg ')
         .($variants[$variant] ?? $variants['primary']).' '.($sizes[$size] ?? $sizes['md']);
+    $tag = $href ? 'a' : 'button';
 @endphp
 
-@if ($href)
-    <a href="{{ $href }}" {{ $attributes->class($classes) }}>
-        @if ($icon)<x-dynamic-component :component="'heroicon-'.$icon" class="size-[1.1em] shrink-0" aria-hidden="true" />@endif
-        <span>{{ $slot }}</span>
-    </a>
-@else
-    <button type="{{ $type }}" {{ $attributes->class($classes) }}>
-        @if ($icon)<x-dynamic-component :component="'heroicon-'.$icon" class="size-[1.1em] shrink-0" aria-hidden="true" />@endif
-        <span>{{ $slot }}</span>
-    </button>
-@endif
+<{{ $tag }} @if ($href) href="{{ $href }}" @else type="{{ $type }}" @endif {{ $attributes->class($classes) }}>
+    @if ($icon)<x-dynamic-component :component="'heroicon-'.$icon" class="size-[1.1em] shrink-0" aria-hidden="true" />@endif
+    <span>{{ $slot }}</span>
+    @if ($iconRight)<x-dynamic-component :component="'heroicon-'.$iconRight" class="size-[1.2em] shrink-0" aria-hidden="true" />@endif
+</{{ $tag }}>

@@ -41,5 +41,5 @@ The logo has only these two colours, so the hero dot colours (`dot-red`, `dot-bl
 ## Rules that follow
 
 - **Donate and orange buttons:** use `bg-brand-orange-dark` with white text, never `bg-brand-orange`.
-- **Orange text:** `brand-orange` only for large headline accent words (≥ 24px) and decorative fills (icons, progress bars, dots).
+- **Orange text:** never `brand-orange`, even for large text (2.96:1 on cream is below the 3:1 large-text minimum). Headline accent words use `brand-orange-dark` (4.31:1 on cream passes as large text). `brand-orange` is for decorative fills only (progress bars, dots).
 - **Eyebrows (12px):** orange fails on cream even in the dark shade (4.31). Phase 1 must pick one: eyebrows in `brand-orange-dark` on white sections only, or a darker eyebrow shade on cream sections.

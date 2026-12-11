@@ -6,17 +6,12 @@
             'Campaigns' => url('/campaigns'),
             'Events' => url('/events'),
             'Stories' => url('/stories'),
+            'Gallery' => url('/gallery'),
             'Contact' => url('/contact'),
         ],
-        // Phase 2 swaps these for Program records from the database.
-        'Our Programs' => collect([
-            'Employment Support',
-            'Youth Livelihoods & Enterprise',
-            'Policy Advocacy',
-            'Disability Inclusion',
-            'Community Development',
-            'Emergency Response',
-        ])->mapWithKeys(fn ($title) => [$title => url('/programs/'.\Illuminate\Support\Str::slug($title))])->all(),
+        // $footerPrograms comes from the view composer in AppServiceProvider.
+        'Our Programs' => collect($footerPrograms ?? [])
+            ->mapWithKeys(fn ($p) => [$p['title'] => route('programs.show', $p['slug'])])->all(),
         'Support' => [
             'Donate' => url('/donate'),
             'Volunteer' => url('/get-involved#volunteer'),
@@ -26,12 +21,20 @@
         ],
     ];
 
-    $contact = array_filter([
-        ['icon' => 'map-pin', 'text' => fact('address') ? fact('address').', '.fact('location') : fact('location')],
-        ['icon' => 'phone', 'text' => fact('phone'), 'href' => fact('phone') ? 'tel:'.preg_replace('/[^+\d]/', '', fact('phone')) : null],
-        ['icon' => 'envelope', 'text' => fact('email'), 'href' => fact('email') ? 'mailto:'.fact('email') : null],
-        ['icon' => 'clock', 'text' => fact('hours')],
-    ], fn ($row) => $row['text']);
+    $phones = fact('phones') ?: array_filter([fact('phone')]);
+
+    $contact = array_filter(array_merge(
+        [['icon' => 'map-pin', 'text' => fact('address') ? fact('address').', '.fact('location') : fact('location')]],
+        array_map(fn ($number) => [
+            'icon' => 'phone',
+            'text' => $number,
+            'href' => 'tel:'.preg_replace('/[^+\d]/', '', $number),
+        ], $phones),
+        [
+            ['icon' => 'envelope', 'text' => fact('email'), 'href' => fact('email') ? 'mailto:'.fact('email') : null],
+            ['icon' => 'clock', 'text' => fact('hours')],
+        ],
+    ), fn ($row) => $row['text']);
 
     $socials = array_filter(config('anl.socials', []));
     $socialLabels = ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'x' => 'X', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok'];

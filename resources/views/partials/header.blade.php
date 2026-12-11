@@ -9,6 +9,7 @@
             ['label' => 'Events', 'href' => url('/events'), 'active' => request()->is('events*'), 'icon' => 'calendar-days'],
             ['label' => 'Stories', 'href' => url('/stories'), 'active' => request()->is('stories*'), 'icon' => 'newspaper'],
         ]],
+        ['label' => 'Gallery', 'href' => url('/gallery'), 'active' => request()->is('gallery*')],
         ['label' => 'Get Involved', 'href' => url('/get-involved'), 'active' => request()->is('get-involved')],
         ['label' => 'Contact', 'href' => url('/contact'), 'active' => request()->is('contact')],
     ];
@@ -31,8 +32,8 @@
                         <li class="relative" @click.outside="dropdown = false">
                             <button type="button" @click="dropdown = !dropdown" :aria-expanded="dropdown.toString()"
                                     aria-controls="nav-dropdown"
-                                    @class(['flex items-center gap-1 rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-brand-green',
-                                            'text-brand-green' => $item['active']])>
+                                    @class(['relative flex items-center gap-1 rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-brand-green',
+                                            'text-brand-green after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-orange' => $item['active']])>
                                 {{ $item['label'] }}
                                 <x-heroicon-o-chevron-down class="size-4" ::class="dropdown && 'rotate-180'" aria-hidden="true" />
                             </button>
@@ -42,8 +43,8 @@
                                     <li>
                                         <a href="{{ $child['href'] }}" @if ($child['active']) aria-current="page" @endif
                                            @class(['flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium hover:bg-sand',
-                                                   'text-brand-green' => $child['active']])>
-                                            <x-dynamic-component :component="'heroicon-o-'.$child['icon']" class="size-5 text-brand-orange" aria-hidden="true" />
+                                                   'bg-sand text-brand-green' => $child['active']])>
+                                            <x-dynamic-component :component="'heroicon-o-'.$child['icon']" class="size-5 text-brand-orange-dark" aria-hidden="true" />
                                             {{ $child['label'] }}
                                         </a>
                                     </li>
@@ -117,7 +118,7 @@
                                     @foreach ($item['children'] as $child)
                                         <li>
                                             <a href="{{ $child['href'] }}" @if ($child['active']) aria-current="page" @endif
-                                               @class(['block rounded-lg px-4 py-2.5 font-medium hover:bg-sand', 'text-brand-green' => $child['active']])>
+                                               @class(['block rounded-lg px-4 py-2.5 font-medium hover:bg-sand', 'bg-sand text-brand-green' => $child['active']])>
                                                 {{ $child['label'] }}
                                             </a>
                                         </li>
