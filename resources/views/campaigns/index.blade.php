@@ -18,7 +18,6 @@
                     <x-campaign-card :campaign="$campaign" detailed />
                 @endforeach
             </div>
-            {{ $campaigns->links() }}
         </div>
     </section>
 @endsection

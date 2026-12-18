@@ -142,7 +142,7 @@
     </section>
 
     {{-- 5. Campaigns --}}
-    @if ($campaigns->isNotEmpty())
+    @if (count($campaigns) > 0)
         <section aria-labelledby="campaigns-title" class="section bg-white">
             <div class="container-site">
                 <x-section-heading id="campaigns-title" align="center" eyebrow="Current campaigns" title="Support a Cause Today"

@@ -1,14 +1,48 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Support;
 
-use App\Models\Program;
-use Illuminate\Database\Seeder;
-
-/** The six focus areas. Copy: docs/CONTENT.md "Programs". Images: docs/IMAGE_MAP.md. */
-class ProgramSeeder extends Seeder
+/**
+ * The six focus areas, fixed in code instead of the database.
+ * Copy: docs/CONTENT.md "Programs". Images: docs/IMAGE_MAP.md.
+ */
+class Programs
 {
-    public function run(): void
+    /** @return list<array<string, mixed>> */
+    public static function all(): array
+    {
+        return self::data();
+    }
+
+    /** @return array<string, mixed>|null */
+    public static function find(?string $slug): ?array
+    {
+        foreach (self::data() as $program) {
+            if ($program['slug'] === $slug) {
+                return $program;
+            }
+        }
+
+        return null;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function others(string $slug): array
+    {
+        return array_values(array_filter(self::data(), fn (array $program) => $program['slug'] !== $slug));
+    }
+
+    /** @return list<array{title: string, slug: string}> */
+    public static function footer(): array
+    {
+        return array_map(
+            fn (array $program) => ['title' => $program['title'], 'slug' => $program['slug']],
+            self::data()
+        );
+    }
+
+    /** @return list<array<string, mixed>> */
+    private static function data(): array
     {
         $programs = [
             [
@@ -80,21 +114,18 @@ class ProgramSeeder extends Seeder
             ],
         ];
 
-        foreach ($programs as $i => $p) {
-            Program::updateOrCreate(['slug' => $p['slug']], [
-                'title' => $p['title'],
-                'icon' => $p['icon'],
-                'excerpt' => $p['excerpt'],
-                'image' => $p['image'],
-                'body' => $this->body($p['what'], $p['who']),
-                'sort_order' => $i + 1,
-                'is_active' => true,
-            ]);
-        }
+        return array_map(fn (array $program) => [
+            'title' => $program['title'],
+            'slug' => $program['slug'],
+            'icon' => $program['icon'],
+            'excerpt' => $program['excerpt'],
+            'image' => $program['image'],
+            'body' => self::body($program['what'], $program['who']),
+        ], $programs);
     }
 
     /** Body HTML with the "What we do" and "Who it's for" sections. */
-    private function body(string|array $what, string $who): string
+    private static function body(string|array $what, string $who): string
     {
         $whatHtml = is_array($what)
             ? '<ul>'.collect($what)->map(fn ($line) => '<li>'.e($line).'</li>')->implode('').'</ul>'

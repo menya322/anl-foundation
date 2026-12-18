@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Enums\PaymentMethod;
 use App\Http\Requests\StoreDonationPledgeRequest;
 use App\Mail\NewDonationPledge;
-use App\Models\Campaign;
 use App\Models\DonationPledge;
+use App\Support\Campaigns;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -16,11 +16,12 @@ class DonateController extends Controller
 {
     public function show(Request $request): View
     {
-        $campaigns = Campaign::published()->orderByDesc('is_featured')->orderBy('title')->get(['id', 'title', 'slug']);
+        $campaigns = Campaigns::all();
+        $selected = collect($campaigns)->firstWhere('slug', $request->query('campaign'));
 
         return view('donate', [
             'campaigns' => $campaigns,
-            'selectedCampaign' => $campaigns->firstWhere('slug', $request->query('campaign'))?->id,
+            'selectedCampaign' => $selected['slug'] ?? null,
             'methods' => collect(PaymentMethod::cases())->mapWithKeys(fn ($m) => [$m->value => $m->label()])->all(),
             'thanks' => session('pledge'),
         ]);
@@ -36,7 +37,7 @@ class DonateController extends Controller
             'name' => $pledge->name,
             'amount' => $pledge->amount,
             'method' => $pledge->method->value,
-            'campaign' => $pledge->campaign?->title,
+            'campaign' => $pledge->campaign['title'] ?? null,
         ]);
     }
 }

@@ -9,7 +9,7 @@
 | **Phone** | {{ $pledge->phone }} |
 | **Amount** | {{ ugx($pledge->amount) }} |
 | **Method** | {{ $pledge->method->label() }} |
-| **Campaign** | {{ $pledge->campaign?->title ?? 'General fund' }} |
+| **Campaign** | {{ $pledge->campaign['title'] ?? 'General fund' }} |
 </x-mail::table>
 
 @if ($pledge->message)

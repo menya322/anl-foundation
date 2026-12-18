@@ -20,7 +20,7 @@
         <div class="container-site grid gap-12 lg:grid-cols-3 lg:gap-14">
             <div class="lg:col-span-2">
                 <div class="rich-text">{!! $event->body !!}</div>
-                <x-share-links :url="route('events.show', $event)" :title="$event->title" class="mt-10" />
+                <x-share-links :url="route('events.show', $event->slug)" :title="$event->title" class="mt-10" />
             </div>
 
             <aside aria-label="When and where">
@@ -58,7 +58,7 @@
                             <x-button href="{{ url('/contact') }}">Contact us to attend</x-button>
                         @endif
                         @unless ($isPast)
-                            <x-button href="{{ route('events.ics', $event) }}" variant="white" icon="o-calendar-days">Add to calendar</x-button>
+                            <x-button href="{{ route('events.ics', $event->slug) }}" variant="white" icon="o-calendar-days">Add to calendar</x-button>
                         @endunless
                     </div>
                 </x-card>
@@ -124,7 +124,7 @@
         </section>
     @endif
 
-    @if ($more->isNotEmpty())
+    @if (count($more) > 0)
         <section aria-labelledby="more-title" class="{{ $eventPhotos->isNotEmpty() ? 'section bg-white' : 'section bg-cream' }}">
             <div class="container-site">
                 <x-section-heading id="more-title" title="More Events" />

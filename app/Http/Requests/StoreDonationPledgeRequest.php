@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\PaymentMethod;
+use App\Support\Campaigns;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,7 +31,7 @@ class StoreDonationPledgeRequest extends FormRequest
             'phone' => ['required', 'string', 'regex:/^[0-9 +()\-]{7,20}$/'],
             'amount' => ['required', 'integer', 'min:1000', 'max:1000000000'],
             'method' => ['required', Rule::enum(PaymentMethod::class)],
-            'campaign_id' => ['nullable', 'integer', Rule::exists('campaigns', 'id')->where('is_published', true)],
+            'campaign_slug' => ['nullable', 'string', Rule::in(array_column(Campaigns::all(), 'slug'))],
             'message' => ['nullable', 'string', 'max:1000'],
         ];
     }
@@ -49,7 +50,7 @@ class StoreDonationPledgeRequest extends FormRequest
     {
         return [
             'method' => 'payment method',
-            'campaign_id' => 'campaign',
+            'campaign_slug' => 'campaign',
         ];
     }
 }

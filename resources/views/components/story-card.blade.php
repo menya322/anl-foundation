@@ -18,7 +18,7 @@
             <span aria-hidden="true">·</span> {{ $story->category->label() }}
         </p>
         <h3 @class(['mt-1.5 leading-snug', 'text-lg line-clamp-2' => $row, 'text-xl' => ! $row])>{{ $story->title }}</h3>
-        <a href="{{ route('stories.show', $story) }}"
+        <a href="{{ route('stories.show', $story->slug) }}"
            class="mt-auto pt-2 text-sm font-semibold text-brand-green after:absolute after:inset-0 group-hover:underline">
             Read more <span aria-hidden="true">→</span><span class="sr-only">: {{ $story->title }}</span>
         </a>

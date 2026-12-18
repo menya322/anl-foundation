@@ -24,11 +24,11 @@
             <p class="font-serif text-2xl leading-snug">{{ $story->excerpt }}</p>
             <div class="rich-text mt-8 text-lg">{!! $story->body_html !!}</div>
 
-            <x-share-links :url="route('stories.show', $story)" :title="$story->title" class="mt-12 border-t border-line pt-8" />
+            <x-share-links :url="route('stories.show', $story->slug)" :title="$story->title" class="mt-12 border-t border-line pt-8" />
         </div>
     </article>
 
-    @if ($related->isNotEmpty())
+    @if (count($related) > 0)
         <section aria-labelledby="related-title" class="section bg-cream">
             <div class="container-site">
                 <x-section-heading id="related-title" title="Related Stories" />
@@ -43,7 +43,7 @@
 
     <x-cta-banner title="Your gift helps us"
                   text="Your gift helps a young Ugandan gain skills, find work and build a future, and strengthens the communities around them."
-                  :class="$related->isEmpty() ? '' : 'pt-20 lg:pt-28'">
+                  :class="count($related) === 0 ? '' : 'pt-20 lg:pt-28'">
         <x-button href="{{ route('donate') }}" variant="donate" icon="o-heart" size="lg" pill>Donate</x-button>
     </x-cta-banner>
 @endsection

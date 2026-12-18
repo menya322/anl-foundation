@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Enums\PaymentMethod;
+use App\Support\Campaigns;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DonationPledge extends Model
 {
-    protected $fillable = ['name', 'email', 'phone', 'amount', 'method', 'campaign_id', 'message', 'status'];
+    protected $fillable = ['name', 'email', 'phone', 'amount', 'method', 'campaign_slug', 'message', 'status'];
 
     protected $attributes = ['status' => 'pending'];
 
@@ -20,8 +20,9 @@ class DonationPledge extends Model
         ];
     }
 
-    public function campaign(): BelongsTo
+    /** The pledged-for campaign, looked up from the static campaign list. */
+    public function getCampaignAttribute(): ?array
     {
-        return $this->belongsTo(Campaign::class);
+        return Campaigns::find($this->campaign_slug);
     }
 }

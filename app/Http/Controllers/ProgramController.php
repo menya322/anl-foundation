@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Program;
+use App\Support\Campaigns;
+use App\Support\Programs;
 use Illuminate\View\View;
 
 class ProgramController extends Controller
@@ -10,18 +11,20 @@ class ProgramController extends Controller
     public function index(): View
     {
         return view('programs.index', [
-            'programs' => Program::active()->get(),
+            'programs' => Programs::all(),
         ]);
     }
 
-    public function show(Program $program): View
+    public function show(string $slug): View
     {
-        abort_unless($program->is_active, 404);
+        $program = Programs::find($slug);
+
+        abort_if($program === null, 404);
 
         return view('programs.show', [
             'program' => $program,
-            'campaigns' => $program->campaigns()->published()->latest()->take(3)->get(),
-            'others' => Program::active()->whereKeyNot($program->getKey())->get(),
+            'campaigns' => Campaigns::byProgram($slug),
+            'others' => Programs::others($slug),
         ]);
     }
 }

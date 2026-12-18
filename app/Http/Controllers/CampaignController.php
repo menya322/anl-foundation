@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Campaign;
+use App\Support\Campaigns;
 use Illuminate\View\View;
 
 class CampaignController extends Controller
@@ -10,14 +10,16 @@ class CampaignController extends Controller
     public function index(): View
     {
         return view('campaigns.index', [
-            'campaigns' => Campaign::published()->orderByDesc('is_featured')->latest()->paginate(9),
+            'campaigns' => Campaigns::all(),
         ]);
     }
 
-    public function show(Campaign $campaign): View
+    public function show(string $slug): View
     {
-        abort_unless($campaign->is_published, 404);
+        $campaign = Campaigns::find($slug);
 
-        return view('campaigns.show', ['campaign' => $campaign->load('program')]);
+        abort_if($campaign === null, 404);
+
+        return view('campaigns.show', ['campaign' => $campaign]);
     }
 }

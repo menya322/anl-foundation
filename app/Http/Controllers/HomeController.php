@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Campaign;
-use App\Models\Program;
-use App\Models\Story;
+use App\Content\Stories;
+use App\Support\Campaigns;
+use App\Support\Programs;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -12,9 +12,9 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('home', [
-            'programs' => Program::active()->get(),
-            'campaigns' => Campaign::featured()->latest()->take(3)->get(),
-            'stories' => Story::published()->take(3)->get(),
+            'programs' => Programs::all(),
+            'campaigns' => Campaigns::featured(),
+            'stories' => array_slice(Stories::published(), 0, 3),
             'stats' => config('anl.stats', []),
         ]);
     }

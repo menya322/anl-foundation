@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Program;
+use App\Support\Programs;
 use Illuminate\View\View;
 
 class AboutController extends Controller
@@ -10,7 +10,7 @@ class AboutController extends Controller
     public function __invoke(): View
     {
         return view('about', [
-            'programs' => Program::active()->get(['id', 'title', 'slug', 'excerpt']),
+            'programs' => Programs::all(),
         ]);
     }
 }

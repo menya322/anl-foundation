@@ -35,7 +35,7 @@
                 <span><span class="sr-only">Time: </span>{{ $event->starts_at->format('D j M Y') }}, {{ $time }}</span>
             </li>
         </ul>
-        <a href="{{ route('events.show', $event) }}"
+        <a href="{{ route('events.show', $event->slug) }}"
            class="mt-auto pt-5 font-semibold text-brand-green after:absolute after:inset-0 group-hover:underline">
             Details <span aria-hidden="true">→</span><span class="sr-only">: {{ $event->title }}</span>
         </a>

@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Mail\NewDonationPledge;
-use App\Models\Campaign;
 use App\Models\DonationPledge;
+use App\Support\Campaigns;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -27,7 +27,7 @@ class DonationTest extends TestCase
             'phone' => '+256 700 123456',
             'amount' => '50,000',
             'method' => 'mtn',
-            'campaign_id' => Campaign::first()->id,
+            'campaign_slug' => Campaigns::all()[0]['slug'],
             'message' => 'Keep going!',
             'website' => '',
         ], $overrides);
@@ -75,11 +75,11 @@ class DonationTest extends TestCase
 
     public function test_donate_preselects_campaign_from_query_string(): void
     {
-        $campaign = Campaign::where('slug', 'emergency-relief-fund')->firstOrFail();
+        $slug = 'emergency-relief-fund';
 
-        $this->get(route('donate', ['campaign' => $campaign->slug]))
+        $this->get(route('donate', ['campaign' => $slug]))
             ->assertOk()
-            ->assertSee('<option value="'.$campaign->id.'" selected', false)
+            ->assertSee('<option value="'.$slug.'" selected', false)
             ->assertSee('Card &amp; international giving', false)
             ->assertDontSee('[TODO', false);
     }
@@ -99,23 +99,19 @@ class DonationTest extends TestCase
     {
         $this->get(route('campaigns.index'))->assertOk()->assertSee('<title>Our Campaigns · ANL Foundation</title>', false);
 
-        $campaign = Campaign::where('slug', 'career-readiness-in-secondary-schools')->firstOrFail();
-        $campaign->update(['ends_at' => now()->addDays(10)->addHour()]);
+        $slug = 'career-readiness-in-secondary-schools';
 
-        $this->get(route('campaigns.show', $campaign))
+        $this->get(route('campaigns.show', $slug))
             ->assertOk()
             ->assertSee('UGX 4,200,000')
             ->assertSee('42%')
-            ->assertSee('Days left')
             ->assertSee('How to Give')
-            ->assertSee(route('donate', ['campaign' => $campaign->slug]), false)
+            ->assertSee(route('donate', ['campaign' => $slug]), false)
             ->assertSee('https://wa.me/', false);
     }
 
-    public function test_unpublished_campaign_returns_404(): void
+    public function test_unknown_campaign_returns_404(): void
     {
-        $campaign = Campaign::factory()->unpublished()->create();
-
-        $this->get(route('campaigns.show', $campaign))->assertNotFound();
+        $this->get('/campaigns/does-not-exist')->assertNotFound();
     }
 }

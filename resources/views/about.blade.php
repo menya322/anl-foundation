@@ -113,12 +113,12 @@
                 <ol class="space-y-4">
                 @foreach ($programs as $program)
                     <li>
-                        <a href="{{ route('programs.show', $program) }}"
+                        <a href="{{ route('programs.show', $program['slug']) }}"
                            class="group flex items-start gap-5 rounded-2xl border border-line bg-white p-5 shadow-card transition-colors hover:border-brand-green sm:items-center sm:p-6">
                             <span class="font-serif text-3xl leading-none text-brand-orange-dark" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span class="min-w-0 flex-1">
-                                <span class="block font-serif text-xl text-ink group-hover:text-brand-green">{{ $program->title }}</span>
-                                <span class="mt-1 block text-muted">{{ $program->excerpt }}</span>
+                                <span class="block font-serif text-xl text-ink group-hover:text-brand-green">{{ $program['title'] }}</span>
+                                <span class="mt-1 block text-muted">{{ $program['excerpt'] }}</span>
                             </span>
                             <x-heroicon-o-arrow-right class="mt-1 size-5 shrink-0 text-brand-green sm:mt-0" aria-hidden="true" />
                         </a>

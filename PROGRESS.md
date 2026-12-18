@@ -34,6 +34,7 @@
 - Home "Get involved" banner reworked (ad-hoc, no phase): intro + 4:3 framed photo on top, four white icon-tile cards below (2-up → 4-up at xl, equal heights, stretched link, border hover). Image no longer stretched to the text column.
 - Home hero photo reworked (ad-hoc): now uses the mapped `images/hero/hero-childrens-home-donation-group.jpg` (was duplicating the About photo), portrait 4:5 crop in a white mat card with `shadow-card`; sand offset block removed; the 4 dots sit on the frame corners.
 - `x-page-header` takes an optional `image` + `imageAlt` (full-bleed photo behind a cream wording card) and is now used by every page: About, Programs, Campaigns, Events, Stories, Gallery, Get Involved, Contact, Donate, plus the campaign, event and story detail pages. `x-img` now accepts absolute URLs, so `image_url` uploads work. Program detail keeps its own edge-to-edge photo (the header takes no duplicate).
+- Ad-hoc: Programs, Campaigns, Gallery, Events and Stories now read static data from `App\Support\Programs`, `Campaigns`, `Gallery` and `App\Content\Events`, `Stories`. Events and stories live in `resources/content/*.json`; edit those files to add or change content. Their models, migrations, seeders and factories were removed; run `php artisan migrate:fresh` locally. Campaigns link to programs by `program_slug`; donation pledges store `campaign_slug`; event pages no longer show gallery photos.
 
 ## Content to confirm
 

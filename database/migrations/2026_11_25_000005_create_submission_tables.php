@@ -39,7 +39,7 @@ return new class extends Migration
             $table->string('phone', 40);
             $table->unsignedBigInteger('amount'); // UGX
             $table->string('method'); // App\Enums\PaymentMethod
-            $table->foreignId('campaign_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('campaign_slug')->nullable(); // matches App\Support\Campaigns
             $table->text('message')->nullable();
             $table->string('status')->default('pending')->index();
             $table->timestamps();

@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Models\Event;
+use App\Content\Event;
 
 /**
  * Minimal RFC 5545 iCalendar file for one event: CRLF line endings, escaped text, folded long lines, UTC times.
@@ -20,13 +20,13 @@ class IcsCalendar
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
-            'UID:event-'.$event->id.'-'.$event->slug.'@'.(parse_url(config('app.url'), PHP_URL_HOST) ?: 'anl.foundation'),
+            'UID:event-'.$event->slug.'@'.(parse_url(config('app.url'), PHP_URL_HOST) ?: 'anl.foundation'),
             'DTSTAMP:'.$utc(now()),
             'DTSTART:'.$utc($event->starts_at),
             'DTEND:'.$utc($event->ends_at_or_default),
             'SUMMARY:'.self::escape($event->title),
-            'DESCRIPTION:'.self::escape(trim($event->excerpt."\n\n".route('events.show', $event))),
-            'URL:'.route('events.show', $event),
+            'DESCRIPTION:'.self::escape(trim($event->excerpt."\n\n".route('events.show', $event->slug))),
+            'URL:'.route('events.show', $event->slug),
         ];
 
         if ($event->venue_label) {

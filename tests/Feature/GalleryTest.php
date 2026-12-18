@@ -2,22 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Enums\GalleryCategory;
-use App\Models\Event;
-use App\Models\GalleryPhoto;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Content\Events;
 use Tests\TestCase;
 
 class GalleryTest extends TestCase
 {
-    use RefreshDatabase;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->seed();
-    }
-
     public function test_gallery_page_returns_200(): void
     {
         $this->get(route('gallery'))
@@ -40,16 +29,11 @@ class GalleryTest extends TestCase
             ->assertSee('category=trainings', false);  // reflected in chip href
     }
 
-    public function test_unpublished_photo_not_shown(): void
+    public function test_gallery_renders_static_photos(): void
     {
-        $photo = GalleryPhoto::factory()->create([
-            'is_published' => false,
-            'alt'          => 'Definitely Hidden Secret Photo XYZ123',
-        ]);
-
         $this->get(route('gallery'))
             ->assertOk()
-            ->assertDontSee('Definitely Hidden Secret Photo XYZ123', false);
+            ->assertSee('Job-seekers in a small coaching session', false);
     }
 
     public function test_gallery_link_in_nav(): void
@@ -59,22 +43,11 @@ class GalleryTest extends TestCase
             ->assertSee('/gallery', false);
     }
 
-    public function test_event_shows_linked_gallery_photos(): void
-    {
-        $event = Event::published()->first();
-        $photo = GalleryPhoto::published()->first();
-        $photo->update(['event_id' => $event->id]);
-
-        $this->get(route('events.show', $event))
-            ->assertOk()
-            ->assertSee('Photos from this event');
-    }
-
     public function test_event_without_photos_has_no_photo_section(): void
     {
-        $event = Event::published()->first();
+        $event = Events::upcoming()[0] ?? Events::past()[0];
 
-        $this->get(route('events.show', $event))
+        $this->get(route('events.show', $event->slug))
             ->assertOk()
             ->assertDontSee('Photos from this event');
     }

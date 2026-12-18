@@ -87,7 +87,7 @@
                                 <x-field name="amount" label="Amount (UGX)" required inputmode="numeric" x-model="amount" x-ref="amount" placeholder="e.g. 50000" />
                             </div>
 
-                            <x-field name="campaign_id" type="select" label="Campaign" :options="$campaigns->pluck('title', 'id')->all()"
+                            <x-field name="campaign_slug" type="select" label="Campaign" :options="collect($campaigns)->pluck('title', 'slug')->all()"
                                      :value="$selectedCampaign" placeholder="No specific campaign" />
                             <x-field name="message" type="textarea" label="Message" />
 

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\Campaign;
-use App\Models\Event;
-use App\Models\Program;
-use App\Models\Story;
+use App\Content\Events;
+use App\Content\Stories;
+use App\Support\Campaigns;
+use App\Support\Programs;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -37,11 +37,16 @@ class PagesTest extends TestCase
             ->assertDontSee('Watch Our Story')   // video_url is null
             ->assertDontSee('Trusted by');       // partners is empty
 
-        Campaign::featured()->get()->each(fn ($c) => $response->assertSee($c->title));
+        foreach (Campaigns::featured() as $campaign) {
+            $response->assertSee($campaign['title']);
+        }
         $response->assertDontSee('Emergency Relief Fund'); // not featured
-        Story::published()->take(3)->get()->each(fn ($s) => $response->assertSee($s->title));
-        Program::active()->get()->each(fn ($p) => $response->assertSee($p->title));
-    }
+        foreach (array_slice(Stories::published(), 0, 3) as $story) {
+            $response->assertSee($story->title);
+        }
+        foreach (Programs::all() as $program) {
+            $response->assertSee($program['title']);
+        }    }
 
     public function test_watch_our_story_and_partners_render_when_configured(): void
     {
@@ -56,9 +61,13 @@ class PagesTest extends TestCase
     public function test_one_show_url_per_content_type(): void
     {
         $this->get('/programs/employment-support')->assertOk()->assertSee('Employment Support');
-        $this->get(route('campaigns.show', Campaign::firstOrFail()))->assertOk()->assertSee(Campaign::first()->title);
-        $this->get(route('events.show', Event::firstOrFail()))->assertOk()->assertSee(Event::first()->title);
-        $this->get(route('stories.show', Story::firstOrFail()))->assertOk()->assertSee(Story::first()->title);
+        $campaign = Campaigns::all()[0];
+        $this->get(route('campaigns.show', $campaign['slug']))->assertOk()->assertSee($campaign['title']);
+        $event = Events::upcoming()[0] ?? Events::past()[0];
+        $this->get(route('events.show', $event->slug))->assertOk()->assertSee($event->title);
+
+        $story = Stories::published()[0];
+        $this->get(route('stories.show', $story->slug))->assertOk()->assertSee($story->title);
     }
 
     public function test_about_page_renders_sections_and_hides_todo_quote(): void
@@ -87,15 +96,15 @@ class PagesTest extends TestCase
         $index = $this->get(route('programs.index'))->assertOk()->assertSee('<title>Our Programs · ANL Foundation</title>', false);
 
         $titles = [];
-        foreach (Program::active()->get() as $program) {
-            $index->assertSee($program->title);
+        foreach (Programs::all() as $program) {
+            $index->assertSee($program['title']);
 
-            $html = $this->get(route('programs.show', $program))
+            $html = $this->get(route('programs.show', $program['slug']))
                 ->assertOk()
                 ->assertSee('What we do')
                 ->assertSee('Who it’s for')
                 ->assertSee('Other Programs')
-                ->assertSee('<meta name="description" content="'.e($program->excerpt).'">', false)
+                ->assertSee('<meta name="description" content="'.e($program['excerpt']).'">', false)
                 ->getContent();
 
             preg_match('#<title>(.*?)</title>#', $html, $m);
@@ -106,24 +115,17 @@ class PagesTest extends TestCase
         $this->get(route('programs.show', 'employment-support'))->assertSee('Related Campaigns')->assertSee('Career Readiness in Secondary Schools');
     }
 
-    public function test_inactive_program_returns_404(): void
-    {
-        Program::where('slug', 'policy-advocacy')->update(['is_active' => false]);
-
-        $this->get('/programs/policy-advocacy')->assertNotFound();
-    }
-
     public function test_unknown_slug_returns_404(): void
     {
         $this->get('/programs/does-not-exist')->assertNotFound();
     }
 
-    public function test_footer_lists_active_programs_from_database(): void
+    public function test_footer_lists_programs_from_code(): void
     {
         $response = $this->get('/')->assertOk();
 
-        foreach (Program::active()->get() as $program) {
-            $response->assertSee(route('programs.show', $program), false);
+        foreach (Programs::all() as $program) {
+            $response->assertSee(route('programs.show', $program['slug']), false);
         }
     }
 }
